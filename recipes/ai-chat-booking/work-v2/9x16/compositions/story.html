@@ -1,0 +1,244 @@
+<template>
+<style>
+@font-face { font-family: "InterLocal"; src: url("assets/fonts/f38c8956-a569-4a9a-9232-f6dfcc4fb6d7.ttf"); font-weight: 100 900; font-style: normal; }
+#root { position:absolute; inset:0; background:#F8F4EF; font-family:"InterLocal", sans-serif; color:#2A1F27;
+  font-feature-settings:"cv11","ss01"; -webkit-font-smoothing:antialiased; overflow:hidden; }
+#root *, #root *::before, #root *::after { box-sizing:border-box; }
+#st-bgwash { position:absolute; inset:0; background: radial-gradient(120% 90% at 50% 0%, #FBF8F5 0%, #F8F4EF 60%); }
+
+/* ---------- chat panel ---------- */
+#st-chatwrap { position:absolute; z-index:2; left:60px; top:260px; width:960px; height:1140px; transform-origin:0 0; }
+#st-panel { position:absolute; inset:0; background:#fff; border:1px solid #E6DDD3; border-radius:14px;
+  box-shadow: 0 1px 2px rgba(42,31,39,.04), 0 24px 60px -24px rgba(42,31,39,.18); overflow:hidden; }
+#st-head { position:absolute; left:0; right:0; top:0; height:96px; border-bottom:1px solid #E6DDD3;
+  display:flex; align-items:center; padding:0 32px; gap:18px; }
+#st-head .title { font-size:32px; font-weight:600; letter-spacing:-0.01em; }
+#st-conn { margin-left:auto; display:flex; align-items:center; gap:12px; font-size:28px; font-weight:500; color:#2A1F27;
+  background:#F2ECE6; border:1px solid #E6DDD3; border-radius:999px; padding:8px 20px 8px 16px; }
+#st-conn .dot { width:14px; height:14px; border-radius:50%; background:#3F9A5C; box-shadow:0 0 0 4px rgba(63,154,92,.16); }
+
+#st-ububble { position:absolute; right:32px; top:128px; background:#F2ECE6; border-radius:28px 28px 8px 28px;
+  padding:18px 28px; font-size:36px; line-height:1.25; opacity:0; }
+#st-dots { position:absolute; left:32px; top:240px; display:flex; align-items:center; gap:18px; opacity:0; }
+#st-dots .pill { display:flex; gap:9px; background:#F2ECE6; border-radius:999px; padding:20px 22px; }
+#st-dots .d { width:12px; height:12px; border-radius:50%; background:#A99BA3; }
+#st-amsg { position:absolute; left:32px; top:240px; right:32px; opacity:0; }
+#st-amsg .row { display:flex; gap:18px; align-items:flex-start; }
+#st-amsg .txt { font-size:34px; line-height:1.3; padding-top:6px; }
+#st-card { position:relative; margin:18px 0 0 66px; width:640px; background:#fff; border:1.5px solid #E6DDD3;
+  border-radius:12px; padding:26px 28px 28px; box-shadow:0 10px 30px -18px rgba(42,31,39,.25); opacity:0; }
+#st-card .eyebrow { font-size:28px; font-weight:500; color:#7D6E77; }
+#st-card .svc { font-size:42px; font-weight:600; letter-spacing:-0.015em; margin:4px 0 14px; }
+#st-card .li { display:flex; align-items:center; gap:14px; font-size:30px; line-height:1; height:46px; color:#2A1F27; }
+#st-card .li svg { color:#7D6E77; flex:none; }
+#st-card .li b { font-weight:600; }
+#st-actions { position:relative; margin-top:22px; height:68px; }
+#st-btnrow { position:absolute; inset:0; display:flex; gap:14px; }
+.st-btn { position:relative; height:68px; border-radius:10px; font-size:30px; font-weight:600; display:flex; align-items:center;
+  justify-content:center; padding:0 30px; overflow:hidden; }
+#st-yes { background:#4B2E43; color:#fff; }
+#st-change { border:1.5px solid #CFC2B8; color:#2A1F27; background:#fff; }
+#st-ripple { position:absolute; width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,.45); left:0; top:0; opacity:0; }
+#st-booked { position:absolute; inset:0; display:flex; align-items:center; gap:16px; opacity:0; }
+#st-booked .lbl { font-size:34px; font-weight:600; color:#4B2E43; }
+#st-booked .sub { font-size:30px; color:#7D6E77; }
+#st-tool { position:relative; margin:18px 0 0 66px; width:max-content; display:flex; align-items:center; gap:12px;
+  font-family:"JetBrains Mono", monospace; font-size:28px; color:#5E5059; background:#F2ECE6; border:1px solid #E6DDD3;
+  border-radius:10px; padding:10px 18px 10px 14px; opacity:0; }
+#st-tool .ok { color:#3F9A5C; font-family:"InterLocal",sans-serif; font-weight:700; }
+
+#st-composer { position:absolute; left:28px; right:28px; bottom:28px; height:100px; border:1.5px solid #E6DDD3; border-radius:24px;
+  background:#fff; box-shadow:0 6px 20px -12px rgba(42,31,39,.2); display:flex; align-items:center; padding:0 22px 0 30px; }
+#st-ph { position:absolute; left:30px; top:0; bottom:0; display:flex; align-items:center; font-size:32px; color:#A99BA3; }
+#st-ctext { font-size:34px; white-space:pre; display:flex; align-items:center; height:100%; }
+#st-ctext span.ch { display:none; }
+#st-caret { display:inline-block; width:3px; height:42px; background:#4B2E43; margin-left:2px; border-radius:2px; }
+#st-send { position:relative; margin-left:auto; width:60px; height:60px; border-radius:50%; background:#D9CFC7; display:flex; align-items:center; justify-content:center; }
+#st-sendon { position:absolute; inset:0; border-radius:50%; background:#4B2E43; opacity:0; }
+#st-send svg { position:relative; }
+
+#st-cursor { position:absolute; left:0; top:0; width:44px; height:58px; opacity:0; z-index:20; }
+
+/* ---------- calendar ---------- */
+#st-cal { position:absolute; left:60px; top:728px; width:960px; height:772px; background:#fff;
+  border:1px solid #E6DDD3; border-radius:14px; box-shadow:0 1px 2px rgba(42,31,39,.04), 0 24px 60px -24px rgba(42,31,39,.18);
+  opacity:0; overflow:hidden; z-index:3; }
+#st-calhead { position:absolute; left:24px; right:24px; top:24px; height:96px; display:flex; align-items:center; gap:16px; padding-left:8px; }
+#st-calhead .t { font-size:38px; font-weight:600; letter-spacing:-0.015em; }
+#st-calhead .s { font-size:28px; color:#7D6E77; margin-top:4px; }
+#st-staff { margin-left:auto; display:flex; align-items:center; gap:12px; font-size:28px; font-weight:500; border:1px solid #E6DDD3;
+  border-radius:999px; padding:6px 20px 6px 6px; }
+#st-staff .av { width:44px; height:44px; border-radius:50%; background:#EADFE6; color:#4B2E43; font-size:24px; font-weight:600;
+  display:flex; align-items:center; justify-content:center; }
+#st-days { position:absolute; left:24px; right:24px; top:120px; height:64px; border-bottom:1px solid #E6DDD3; }
+#st-days .dh { position:absolute; top:0; height:64px; width:163.2px; display:flex; align-items:center; justify-content:center;
+  font-size:28px; font-weight:500; color:#7D6E77; }
+#st-days .dh.on { color:#4B2E43; font-weight:700; }
+#st-days .dh.on span { background:#F1E8EE; border-radius:999px; padding:6px 16px; }
+#st-grid { position:absolute; left:24px; right:24px; top:184px; height:560px; }
+#st-grid .hl { position:absolute; left:96px; right:0; height:0; border-top:1px solid #E6DDD3; }
+#st-grid .hlab { position:absolute; left:0; width:80px; text-align:right; font-size:28px; color:#9A8C94;
+  font-variant-numeric:tabular-nums; transform:translateY(-50%); }
+#st-grid .vl { position:absolute; top:0; bottom:0; width:0; border-left:1px solid #E6DDD3; }
+#st-thucol { position:absolute; top:0; bottom:0; left:585.5999999999999px; width:163.2px; background:rgba(75,46,67,.045); }
+.st-ap { position:absolute; background:#F1ECE7; border-left:4px solid #CDBFB3; border-radius:8px; padding:5px 10px;
+  font-size:28px; line-height:1.08; color:#6A5C64; overflow:hidden; }
+.st-ap b { display:block; font-weight:600; color:#4F424A; }
+#st-new { position:absolute; left:590.5999999999999px;top:403px;width:153.2px;height:54px; opacity:0; }
+#st-newbody { position:absolute; inset:0; background:#4B2E43; border-radius:8px; padding:0 12px; display:flex; align-items:center; font-size:28px; line-height:1.06; color:#fff;
+  box-shadow:0 10px 24px -10px rgba(75,46,67,.6); }
+#st-newbody b { display:block; font-weight:600; }
+#st-ring { position:absolute; inset:-3px; border-radius:11px; border:3px solid #4B2E43; opacity:0; }
+#st-toast { position:absolute; left:50%; bottom:40px; display:flex; align-items:center; gap:14px; background:#2A1F27; color:#fff;
+  border-radius:12px; padding:16px 26px 16px 18px; font-size:28px; font-weight:500; white-space:nowrap; opacity:0;
+  box-shadow:0 18px 40px -16px rgba(42,31,39,.5); }
+#st-toast .ic { width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,.14); display:flex; align-items:center; justify-content:center; }
+</style>
+<div id="root" data-composition-id="story" data-width="1080" data-height="1920" data-hf-id="st-1">
+  <div id="st-bgwash" data-hf-id="st-2"></div>
+
+  <div id="st-cal" data-layout-allow-overlap data-hf-id="st-3">
+    <div id="st-calhead" data-hf-id="st-4">
+      <div data-hf-id="st-5"><div class="t" data-hf-id="st-6">Calendar</div><div class="s" data-hf-id="st-7">Studio Lind · Week of 23 Nov</div></div>
+      <div id="st-staff" data-hf-id="st-8"><div class="av" data-hf-id="st-9">S</div>Sara</div>
+    </div>
+    <div id="st-days" data-hf-id="st-10"><div class="dh" style="left:96px" data-hf-id="st-11"><span data-hf-id="st-12">Mon 23</span></div><div class="dh" style="left:259.2px" data-hf-id="st-13"><span data-hf-id="st-14">Tue 24</span></div><div class="dh" style="left:422.4px" data-hf-id="st-15"><span data-hf-id="st-16">Wed 25</span></div><div class="dh on" style="left:585.5999999999999px" data-hf-id="st-17"><span data-hf-id="st-18">Thu 26</span></div><div class="dh" style="left:748.8px" data-hf-id="st-19"><span data-hf-id="st-20">Fri 27</span></div></div>
+    <div id="st-grid" data-layout-allow-overlap data-hf-id="st-21">
+      <div id="st-thucol" data-hf-id="st-22"></div>
+      <div class="hl" style="top:0px" data-hf-id="st-23"></div><div class="hlab" style="top:0px" data-hf-id="st-24">09:00</div><div class="hl" style="top:80px" data-hf-id="st-25"></div><div class="hlab" style="top:80px" data-hf-id="st-26">10:00</div><div class="hl" style="top:160px" data-hf-id="st-27"></div><div class="hlab" style="top:160px" data-hf-id="st-28">11:00</div><div class="hl" style="top:240px" data-hf-id="st-29"></div><div class="hlab" style="top:240px" data-hf-id="st-30">12:00</div><div class="hl" style="top:320px" data-hf-id="st-31"></div><div class="hlab" style="top:320px" data-hf-id="st-32">13:00</div><div class="hl" style="top:400px" data-hf-id="st-33"></div><div class="hlab" style="top:400px" data-hf-id="st-34">14:00</div><div class="hl" style="top:480px" data-hf-id="st-35"></div><div class="hlab" style="top:480px" data-hf-id="st-36">15:00</div><div class="hl" style="top:560px" data-hf-id="st-37"></div><div class="hlab" style="top:560px" data-hf-id="st-38">16:00</div>
+      <div class="vl" style="left:96px" data-hf-id="st-39"></div><div class="vl" style="left:259.2px" data-hf-id="st-40"></div><div class="vl" style="left:422.4px" data-hf-id="st-41"></div><div class="vl" style="left:585.5999999999999px" data-hf-id="st-42"></div><div class="vl" style="left:748.8px" data-hf-id="st-43"></div>
+      <div class="st-ap" style="left:101px;top:3px;width:153.2px;height:74px" data-hf-id="st-44"><b data-hf-id="st-45">Lisa</b>Colour</div><div class="st-ap" style="left:101px;top:323px;width:153.2px;height:114px" data-hf-id="st-46"><b data-hf-id="st-47">Elin</b>Cut</div><div class="st-ap" style="left:264.2px;top:83px;width:153.2px;height:74px" data-hf-id="st-48"><b data-hf-id="st-49">Maja</b>Styling</div><div class="st-ap" style="left:427.4px;top:43px;width:153.2px;height:114px" data-hf-id="st-50"><b data-hf-id="st-51">Ellen</b>Colour</div><div class="st-ap" style="left:427.4px;top:403px;width:153.2px;height:74px" data-hf-id="st-52"><b data-hf-id="st-53">Nora</b>Blow-dry</div><div class="st-ap" style="left:590.5999999999999px;top:3px;width:153.2px;height:114px" data-hf-id="st-54"><b data-hf-id="st-55">Ida</b>Colour</div><div class="st-ap" style="left:590.5999999999999px;top:163px;width:153.2px;height:74px" data-hf-id="st-56"><b data-hf-id="st-57">Moa</b>Cut</div><div class="st-ap" style="left:753.8px;top:83px;width:153.2px;height:74px" data-hf-id="st-58"><b data-hf-id="st-59">Klara</b>Cut</div><div class="st-ap" style="left:753.8px;top:323px;width:153.2px;height:154px" data-hf-id="st-60"><b data-hf-id="st-61">Vera</b>Colour</div>
+      <div id="st-new" data-hf-id="st-62"><div id="st-ring" data-hf-id="st-63"></div><div id="st-newbody" data-hf-id="st-64"><b data-hf-id="st-65">Haircut</b></div></div>
+    </div>
+    <div id="st-toast" data-hf-id="st-66"><div class="ic" data-hf-id="st-67"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-hf-id="st-68"><path d="M5 12.5l4.5 4.5L19 7.5" data-hf-id="st-69"/></svg></div>New booking · Haircut · Thu 14:00</div>
+  </div>
+
+  <div id="st-chatwrap" data-layout-allow-overlap data-hf-id="st-70">
+    <div id="st-panel" data-hf-id="st-71">
+      <div id="st-head" data-hf-id="st-72"><svg viewBox="0 0 48 48" width="52" height="52" data-hf-id="st-73"><circle cx="24" cy="24" r="24" fill="#2A1F27" data-hf-id="st-74"/><circle cx="24" cy="24" r="10.5" fill="none" stroke="#F8F4EF" stroke-width="3" data-hf-id="st-75"/><circle cx="31.5" cy="16.5" r="3.2" fill="#F8F4EF" data-hf-id="st-76"/></svg><div class="title" data-hf-id="st-77">Assistant</div>
+        <div id="st-conn" data-hf-id="st-78"><div class="dot" data-hf-id="st-79"></div>Cresavo is connected</div></div>
+
+      <div id="st-ububble" data-hf-id="st-80">Book a haircut Thursday</div>
+
+      <div id="st-dots" data-hf-id="st-81"><svg viewBox="0 0 48 48" width="48" height="48" data-hf-id="st-82"><circle cx="24" cy="24" r="24" fill="#2A1F27" data-hf-id="st-83"/><circle cx="24" cy="24" r="10.5" fill="none" stroke="#F8F4EF" stroke-width="3" data-hf-id="st-84"/><circle cx="31.5" cy="16.5" r="3.2" fill="#F8F4EF" data-hf-id="st-85"/></svg><div class="pill" data-hf-id="st-86"><div class="d" id="st-d1" data-hf-id="st-87"></div><div class="d" id="st-d2" data-hf-id="st-88"></div><div class="d" id="st-d3" data-hf-id="st-89"></div></div></div>
+
+      <div id="st-amsg" data-hf-id="st-90">
+        <div class="row" data-hf-id="st-91"><svg viewBox="0 0 48 48" width="48" height="48" data-hf-id="st-92"><circle cx="24" cy="24" r="24" fill="#2A1F27" data-hf-id="st-93"/><circle cx="24" cy="24" r="10.5" fill="none" stroke="#F8F4EF" stroke-width="3" data-hf-id="st-94"/><circle cx="31.5" cy="16.5" r="3.2" fill="#F8F4EF" data-hf-id="st-95"/></svg><div class="txt" data-hf-id="st-96">Here’s a time that works on Thursday:</div></div>
+        <div id="st-card" data-hf-id="st-97">
+          <div class="eyebrow" data-hf-id="st-98">Booking proposal</div>
+          <div class="svc" data-hf-id="st-99">Haircut</div>
+          <div class="li" data-hf-id="st-100"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-hf-id="st-101"><rect x="3.5" y="5" width="17" height="15" rx="2.5" data-hf-id="st-102"/><path d="M3.5 10h17M8 3v4M16 3v4" data-hf-id="st-103"/></svg><span data-hf-id="st-104"><b data-hf-id="st-105">Thursday 26 Nov</b> · 14:00</span></div>
+          <div class="li" data-hf-id="st-106"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-hf-id="st-107"><circle cx="12" cy="8.5" r="3.8" data-hf-id="st-108"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4" data-hf-id="st-109"/></svg><span data-hf-id="st-110">with Sara · Studio Lind</span></div>
+          <div class="li" data-hf-id="st-111"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-hf-id="st-112"><circle cx="12" cy="12" r="8.5" data-hf-id="st-113"/><path d="M12 7.5V12l3 2" data-hf-id="st-114"/></svg><span data-hf-id="st-115">45 min</span></div>
+          <div id="st-actions" data-hf-id="st-116">
+            <div id="st-btnrow" data-hf-id="st-117">
+              <div class="st-btn" id="st-yes" data-hf-id="st-118"><span id="st-ripple" data-hf-id="st-119"></span><span style="position:relative" data-hf-id="st-120">Yes, book it</span></div>
+              <div class="st-btn" id="st-change" data-hf-id="st-121">Change time</div>
+            </div>
+            <div id="st-booked" data-hf-id="st-122">
+              <svg viewBox="0 0 56 56" width="56" height="56" fill="none" data-hf-id="st-123"><circle id="st-ckc" cx="28" cy="28" r="25" stroke="#4B2E43" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-90 28 28)" data-hf-id="st-124"/><path id="st-ckp" d="M17 28.5l7.5 7.5L39.5 21" stroke="#4B2E43" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" data-hf-id="st-125"/></svg>
+              <span class="lbl" data-hf-id="st-126">Booked</span><span class="sub" data-hf-id="st-127">· Thu 14:00 with Sara</span>
+            </div>
+          </div>
+        </div>
+        <div id="st-tool" data-hf-id="st-128"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-hf-id="st-129"><path d="M9 3v5M15 3v5M6.5 8h11v3a5.5 5.5 0 0 1-11 0V8zM12 16.5V21" data-hf-id="st-130"/></svg><span data-hf-id="st-131">cresavo · create_booking</span><span class="ok" data-hf-id="st-132">✓</span></div>
+      </div>
+
+      <div id="st-composer" data-hf-id="st-133">
+        <div id="st-ph" data-hf-id="st-134">Ask anything</div>
+        <div id="st-ctext" data-hf-id="st-135"><span class="ch" data-hf-id="st-136">B</span><span class="ch" data-hf-id="st-137">o</span><span class="ch" data-hf-id="st-138">o</span><span class="ch" data-hf-id="st-139">k</span><span class="ch" data-hf-id="st-140"> </span><span class="ch" data-hf-id="st-141">a</span><span class="ch" data-hf-id="st-142"> </span><span class="ch" data-hf-id="st-143">h</span><span class="ch" data-hf-id="st-144">a</span><span class="ch" data-hf-id="st-145">i</span><span class="ch" data-hf-id="st-146">r</span><span class="ch" data-hf-id="st-147">c</span><span class="ch" data-hf-id="st-148">u</span><span class="ch" data-hf-id="st-149">t</span><span class="ch" data-hf-id="st-150"> </span><span class="ch" data-hf-id="st-151">T</span><span class="ch" data-hf-id="st-152">h</span><span class="ch" data-hf-id="st-153">u</span><span class="ch" data-hf-id="st-154">r</span><span class="ch" data-hf-id="st-155">s</span><span class="ch" data-hf-id="st-156">d</span><span class="ch" data-hf-id="st-157">a</span><span class="ch" data-hf-id="st-158">y</span><span id="st-caret" data-hf-id="st-159"></span></div>
+        <div id="st-send" data-hf-id="st-160"><div id="st-sendon" data-hf-id="st-161"></div><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-hf-id="st-162"><path d="M12 19V5M6 11l6-6 6 6" data-hf-id="st-163"/></svg></div>
+      </div>
+
+      <svg id="st-cursor" viewBox="0 0 22 29" data-hf-id="st-164"><path d="M2 1.5v22.2l5.6-5.3 3.6 8.4 3.6-1.5-3.6-8.3h7.7z" fill="#2A1F27" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" data-hf-id="st-165"/></svg>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  const TYPE = [0,0,0,0,0,0,0.12,0.211,0.273,0.33,0.365,0.417,0.454,0.504,0.566,0.645,0.687,0.73,0.781,0.84,0.876,0.921,0.97];
+  const T_SEND = 1.17;
+  const CHAT_TO = {"x":72,"y":-220,"scale":0.85};
+  const CAL_FROM = { x: 0, y: -24 };
+  const tl = gsap.timeline({ paused: true });
+  const q = (s) => document.querySelector(s);
+
+  // offset of an element relative to the panel (layout only, unaffected by transforms)
+  function offsetIn(el, stop) {
+    let x = 0, y = 0;
+    while (el && el !== stop) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; }
+    return { x, y };
+  }
+  const panel = q("#st-panel");
+  const yes = q("#st-yes");
+  const yo = offsetIn(yes, panel);
+  const tgt = { x: yo.x + yes.offsetWidth * 0.56, y: yo.y + yes.offsetHeight * 0.58 };
+
+  // ---- v2: no lead-in. Everything visible at frame 0, typing already underway.
+  tl.set("#st-ph", { opacity: 0 }, 0);
+  const chars = document.querySelectorAll("#st-ctext .ch");
+  chars.forEach((c, i) => tl.set(c, { display: "inline" }, TYPE[i]));
+  tl.set("#st-sendon", { opacity: 1 }, 0);
+  tl.set("#st-caret", { opacity: 0 }, TYPE[TYPE.length - 1] + 0.12);
+
+  // ---- send
+  tl.to("#st-send", { scale: 0.88, duration: 0.06, ease: "power2.out" }, T_SEND - 0.06);
+  tl.to("#st-send", { scale: 1, duration: 0.14, ease: "power2.out" }, T_SEND);
+  tl.set(chars, { display: "none" }, T_SEND);
+  tl.set("#st-caret", { opacity: 1 }, T_SEND);
+  tl.set("#st-ph", { opacity: 1 }, T_SEND + 0.05);
+  tl.to("#st-sendon", { opacity: 0, duration: 0.15 }, T_SEND);
+  tl.fromTo("#st-ububble", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, T_SEND + 0.01);
+
+  // ---- assistant typing indicator (short)
+  const tDots = T_SEND + 0.22;
+  tl.fromTo("#st-dots", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, tDots);
+  ["#st-d1", "#st-d2", "#st-d3"].forEach((d, i) => {
+    tl.fromTo(d, { y: 0, opacity: 0.45 }, { y: -6, opacity: 1, duration: 0.1, ease: "sine.inOut", yoyo: true, repeat: 3 }, tDots + 0.03 + i * 0.06);
+  });
+  const tReply = tDots + 0.42;
+  tl.to("#st-dots", { opacity: 0, duration: 0.08 }, tReply - 0.04);
+  tl.fromTo("#st-amsg", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, tReply);
+  tl.fromTo("#st-card", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, tReply + 0.08);
+
+  // ---- cursor in, hover, press
+  const tCur = tReply + 0.2;
+  const tPress = tCur + 0.5;
+  tl.fromTo("#st-cursor", { x: tgt.x + 220, y: tgt.y + 260, opacity: 0 },
+    { x: tgt.x, y: tgt.y, opacity: 1, duration: 0.48, ease: "power3.out" }, tCur);
+  tl.to("#st-yes", { backgroundColor: "#3A2234", duration: 0.12 }, tCur + 0.36);
+  tl.to("#st-cursor", { scale: 0.88, duration: 0.05, ease: "power2.out", transformOrigin: "0 0" }, tPress);
+  tl.to("#st-cursor", { scale: 1, duration: 0.12, ease: "power2.out", transformOrigin: "0 0" }, tPress + 0.06);
+  tl.to("#st-yes", { scale: 0.96, duration: 0.05, ease: "power2.out" }, tPress);
+  tl.to("#st-yes", { scale: 1, duration: 0.14, ease: "power2.out" }, tPress + 0.06);
+  const rx = yes.offsetWidth * 0.56 - 20, ry = yes.offsetHeight * 0.58 - 20;
+  tl.fromTo("#st-ripple", { x: rx, y: ry, scale: 0.3, opacity: 0.5 }, { x: rx, y: ry, scale: 9, opacity: 0, duration: 0.4, ease: "power2.out" }, tPress + 0.01);
+
+  // ---- booked state
+  const tBook = tPress + 0.14;
+  tl.to("#st-btnrow", { opacity: 0, y: -4, duration: 0.1, ease: "power2.in" }, tBook);
+  tl.fromTo("#st-booked", { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out" }, tBook + 0.08);
+  tl.to("#st-ckc", { strokeDashoffset: 0, duration: 0.28, ease: "power2.inOut" }, tBook + 0.08);
+  tl.to("#st-ckp", { strokeDashoffset: 0, duration: 0.2, ease: "power2.out" }, tBook + 0.26);
+  tl.to("#st-card", { borderColor: "#C9B3C1", duration: 0.25 }, tBook + 0.08);
+  tl.to("#st-cursor", { opacity: 0, x: tgt.x + 150, y: tgt.y + 20, duration: 0.25, ease: "power2.in" }, tBook + 0.12);
+  tl.fromTo("#st-tool", { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out" }, tBook + 0.3);
+
+  // ---- layout move: chat to the side, calendar in (snappy)
+  const tMove = tBook + 0.75;
+  tl.to("#st-chatwrap", { x: CHAT_TO.x, y: CHAT_TO.y, scale: CHAT_TO.scale, duration: 0.6, ease: "power3.inOut" }, tMove);
+  tl.fromTo("#st-cal", { x: CAL_FROM.x, y: CAL_FROM.y }, { x: 0, y: 0, duration: 0.6, ease: "expo.out" }, tMove + 0.12);
+  tl.fromTo("#st-cal", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out" }, tMove + 0.12);
+
+  // ---- booking lands
+  const tLand = tMove + 0.6;
+  tl.fromTo("#st-new", { opacity: 0, y: -30, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "power3.out" }, tLand);
+  tl.fromTo("#st-ring", { opacity: 0.7, scale: 1 }, { opacity: 0, scale: 1.12, duration: 0.55, ease: "power2.out" }, tLand + 0.3);
+  tl.fromTo("#st-toast", { opacity: 0, xPercent: -50, y: 18 }, { opacity: 1, xPercent: -50, y: 0, duration: 0.3, ease: "power3.out" }, tLand + 0.35);
+
+  // keep timeline length = scene length
+  tl.to({}, { duration: 0.01 }, 6.89);
+  window.__timelines["story"] = tl;
+})();
+</script>
+</template>

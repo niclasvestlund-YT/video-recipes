@@ -1,0 +1,12 @@
+node_modules/
+out/
+out-*/
+renders/
+*.log
+.env
+.env.*
+.DS_Store
+tmp/
+.hyperframes/
+snap/
+snap2/

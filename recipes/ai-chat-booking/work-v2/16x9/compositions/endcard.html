@@ -1,0 +1,37 @@
+<template>
+<style>
+@font-face { font-family: "InterLocal"; src: url("assets/fonts/39607224-14d4-4be7-9738-e24afe5a4bbb.ttf"); font-weight: 100 900; font-style: normal; }
+#root { position:absolute; inset:0; font-family:"InterLocal", sans-serif; color:#2A1F27; -webkit-font-smoothing:antialiased; }
+#ec-bg { position:absolute; inset:0; background:#F8F4EF; opacity:0; }
+#ec-box { position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); text-align:center; }
+#ec-word { font-size:220px; font-weight:300; letter-spacing:-0.045em; line-height:1; opacity:0; }
+#ec-word span { color:#4B2E43; }
+#ec-tag { font-size:60px; font-weight:500; letter-spacing:-0.015em; margin-top:44px; opacity:0; color:#2A1F27; }
+#ec-rule { width:64px; height:2px; background:#E6DDD3; margin:54px auto 0; opacity:0; }
+#ec-oss { font-size:34px; color:#7D6E77; margin-top:45px; opacity:0; font-weight:500; }
+#ec-gh { font-size:34px; color:#4B2E43; margin-top:14px; opacity:0; font-weight:500; }
+</style>
+<div id="root" data-composition-id="endcard" data-width="1920" data-height="1080" data-hf-id="ec-1">
+  <div id="ec-bg" data-hf-id="ec-2"></div>
+  <div id="ec-box" data-hf-id="ec-3">
+    <div id="ec-word" data-hf-id="ec-4">cresavo<span data-hf-id="ec-5">.</span></div>
+    <div id="ec-tag" data-hf-id="ec-6">More time. On your terms.</div>
+    <div id="ec-rule" data-hf-id="ec-7"></div>
+    <div id="ec-oss" data-hf-id="ec-8">Open source · In progress</div>
+    <div id="ec-gh" data-hf-id="ec-9">github.com/Cresavo/cresavo</div>
+  </div>
+</div>
+<script>
+(function () {
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#ec-bg", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.inOut" }, 0);
+  tl.fromTo("#ec-word", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, 0.15);
+  tl.fromTo("#ec-tag", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.35);
+  tl.fromTo("#ec-rule", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.4, ease: "power3.out" }, 0.5);
+  tl.fromTo("#ec-oss", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.55);
+  tl.fromTo("#ec-gh", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.65);
+  tl.to({}, { duration: 0.01 }, 2.29);
+  window.__timelines["endcard"] = tl;
+})();
+</script>
+</template>

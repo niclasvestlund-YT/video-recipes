@@ -1,0 +1,16 @@
+{
+  "name": "cresavo-waves",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@remotion/cli": "4.0.544",
+    "remotion": "4.0.544",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "scripts": {
+    "render:16x9": "remotion render src/index.tsx CresavoWaveV4-16x9 out/cresavo-16x9.mp4 --gl=swangle --concurrency=4",
+    "render:9x16": "remotion render src/index.tsx CresavoWaveV4-9x16 out/cresavo-9x16.mp4 --gl=swangle --concurrency=4",
+    "still": "remotion still src/index.tsx --gl=swangle"
+  }
+}

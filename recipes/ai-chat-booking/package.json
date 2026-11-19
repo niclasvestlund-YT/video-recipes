@@ -1,0 +1,16 @@
+{
+  "name": "recipe-ai-chat-booking",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Cresavo 'Book through your AI assistant' clip, HyperFrames/OpenMotion-native (GSAP, hand-built HTML/CSS)",
+  "type": "module",
+  "scripts": {
+    "build": "node src/build-v2.mjs",
+    "render:16x9": "HYPERFRAMES_NO_TELEMETRY=1 npx hyperframes render work-v2/16x9 -o out/ai-chat-booking-16x9.mp4",
+    "render:9x16": "HYPERFRAMES_NO_TELEMETRY=1 npx hyperframes render work-v2/9x16 -o out/ai-chat-booking-9x16.mp4",
+    "snapshot": "HYPERFRAMES_NO_TELEMETRY=1 npx hyperframes snapshot work-v2/16x9 --at 0.05,2.2,2.7,4.3,8.4 --no-end -o out/snap"
+  },
+  "dependencies": {
+    "hyperframes": "0.9.7"
+  }
+}
