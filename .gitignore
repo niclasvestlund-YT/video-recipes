@@ -10,3 +10,4 @@ tmp/
 .hyperframes/
 snap/
 snap2/
+.ref-local/
