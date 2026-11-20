@@ -1,5 +1,9 @@
 # Recipe: ai-chat-booking ("Book through your AI assistant")
 
+[![ai-chat-booking preview (looping)](examples/preview.gif)](examples/cresavo-openmotion-ai-booking-v2-16x9.mp4)
+
+_Looping preview. Full quality: [16:9 MP4](examples/cresavo-openmotion-ai-booking-v2-16x9.mp4) · [9:16 MP4](examples/cresavo-openmotion-ai-booking-v2-9x16.mp4)._
+
 **Looks like:** a calm light UI film. An AI chat window types "Book a haircut Thursday", the assistant answers with a booking proposal card, a cursor presses **Yes, book it**, the card turns into "Booked", the layout moves and a week calendar shows the new appointment block dropping into the slot, a toast confirms, then a warm end card ("cresavo. / More time. On your terms. / github.com/Cresavo/cresavo").
 **Length / formats:** 8.6 s, 30 fps, silent. 16:9 (1920x1080) and 9:16 (1080x1920).
 **Tools:** HyperFrames (HTML + one paused GSAP timeline per scene), made through OpenMotion. 100% free: no media generation, no paid keys, no audio.

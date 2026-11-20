@@ -1,5 +1,9 @@
 # Recipe: ui-wave-transition (glass-lens "wave" product film)
 
+[![ui-wave-transition preview (looping)](examples/preview.gif)](examples/cresavo-waves-v4-16x9.mp4)
+
+_Looping preview. Full quality: [16:9 MP4](examples/cresavo-waves-v4-16x9.mp4) · [9:16 MP4](examples/cresavo-waves-v4-9x16.mp4)._
+
 **Looks like:** pure-black canvas, dark graphite UI cards. A short wide shot of a calm dashboard, a hard cut to a tight, slightly tilted macro of the hero card, the cursor presses a button (it squishes), and a thick convex glass cylinder rolls up from the button across the card: the UI under it is magnified and bent, with a soft cyan fringe on the leading edge and orange/magenta on the trailing edge. Text swaps row by row as the lens passes (no cross-fade). Afterwards the flat card background has become a warm, glowing, slowly drifting texture with star sparkle (a "reward" state). A second macro on a small pill card repeats it horizontally, then a final wide shot shows the changed states and an end card.
 **Length / formats:** 8.0 s, 60 fps, silent. 16:9 (1920x1080) and 9:16 (1080x1920).
 **Tools:** Remotion 4 + a custom WebGL fragment shader (Canvas 2D card textures), Chrome headless with `--gl=swangle`. Free. Built with Codex (default model gpt-6.1-terra, ChatGPT login) in several rounds from a visual reference.
